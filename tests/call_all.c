@@ -80,6 +80,10 @@ void call_all(void)
     clGetMutableCommandInfoKHR(NULL, CL_MUTABLE_COMMAND_COMMAND_BUFFER_KHR, 0, NULL, NULL);
 #endif // cl_khr_command_buffer_mutable_dispatch
 
+#ifdef cl_khr_cooperative_matrix
+    clGetDeviceCooperativeMatrixInfoKHR(NULL, CL_DEVICE_COOPERATIVE_MATRIX_DEFAULT_SUB_GROUP_VARIANTS_KHR, 0, NULL, 0, NULL, NULL);
+#endif // cl_khr_cooperative_matrix
+
 #ifdef cl_khr_create_command_queue
     clCreateCommandQueueWithPropertiesKHR(NULL, NULL, NULL, NULL);
 #endif // cl_khr_create_command_queue
@@ -161,6 +165,13 @@ void call_all(void)
     clTerminateContextKHR(NULL);
 #endif // cl_khr_terminate_context
 
+#ifdef cl_khr_unified_svm
+    clSVMAllocWithPropertiesKHR(NULL, NULL, 0, 0, NULL);
+    clSVMFreeWithPropertiesKHR(NULL, NULL, 0, NULL);
+    clGetSVMPointerInfoKHR(NULL, NULL, NULL, CL_SVM_INFO_TYPE_INDEX_KHR, 0, NULL, NULL);
+    clGetSVMSuggestedTypeIndexKHR(NULL, CL_SVM_TYPE_MACRO_COARSE_GRAIN_BUFFER_KHR, CL_SVM_TYPE_MACRO_COARSE_GRAIN_BUFFER_KHR, NULL, 0, NULL);
+#endif // cl_khr_unified_svm
+
 #ifdef cl_ext_buffer_device_address
     clSetKernelArgDevicePointerEXT(NULL, 0, 0);
 #endif // cl_ext_buffer_device_address
@@ -214,6 +225,10 @@ void call_all(void)
     clRetainAcceleratorINTEL(NULL);
     clReleaseAcceleratorINTEL(NULL);
 #endif // cl_intel_accelerator
+
+#ifdef cl_intel_concurrent_dispatch
+    clGetKernelMaxConcurrentWorkGroupCountINTEL(NULL, NULL, 0, NULL, NULL, NULL);
+#endif // cl_intel_concurrent_dispatch
 
 #ifdef cl_intel_create_buffer_with_properties
     clCreateBufferWithPropertiesINTEL(NULL, NULL, CL_MEM_READ_WRITE, 0, NULL, NULL);
@@ -292,5 +307,9 @@ void call_all(void)
 #ifdef cl_qcom_ext_host_ptr
     clGetDeviceImageInfoQCOM(NULL, 0, 0, NULL, CL_IMAGE_ROW_ALIGNMENT_QCOM, 0, NULL, NULL);
 #endif // cl_qcom_ext_host_ptr
+
+#ifdef cl_qcom_perf_hint
+    clSetPerfHintQCOM(NULL, 0);
+#endif // cl_qcom_perf_hint
 
 }
