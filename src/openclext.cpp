@@ -397,6 +397,21 @@ typedef cl_int (CL_API_CALL* clGetMutableCommandInfoKHR_clextfn)(
 #pragma message("Define for cl_khr_command_buffer_mutable_dispatch was not found!  Please update your headers.")
 #endif // defined(cl_khr_command_buffer_mutable_dispatch)
 
+#if defined(cl_khr_cooperative_matrix)
+
+typedef cl_int (CL_API_CALL* clGetDeviceCooperativeMatrixInfoKHR_clextfn)(
+    cl_device_id device,
+    cl_device_cooperative_matrix_info_khr param_name,
+    size_t input_value_size,
+    const void* input_value,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret);
+
+#else
+#pragma message("Define for cl_khr_cooperative_matrix was not found!  Please update your headers.")
+#endif // defined(cl_khr_cooperative_matrix)
+
 #if defined(cl_khr_create_command_queue)
 
 typedef cl_command_queue (CL_API_CALL* clCreateCommandQueueWithPropertiesKHR_clextfn)(
@@ -755,6 +770,42 @@ typedef cl_int (CL_API_CALL* clTerminateContextKHR_clextfn)(
 #else
 #pragma message("Define for cl_khr_terminate_context was not found!  Please update your headers.")
 #endif // defined(cl_khr_terminate_context)
+
+#if defined(cl_khr_unified_svm)
+
+typedef void* (CL_API_CALL* clSVMAllocWithPropertiesKHR_clextfn)(
+    cl_context context,
+    const cl_svm_alloc_properties_khr* properties,
+    cl_uint svm_type_index,
+    size_t size,
+    cl_int* errcode_ret);
+
+typedef cl_int (CL_API_CALL* clSVMFreeWithPropertiesKHR_clextfn)(
+    cl_context context,
+    const cl_svm_free_properties_khr* properties,
+    cl_svm_free_flags_khr flags,
+    void* ptr);
+
+typedef cl_int (CL_API_CALL* clGetSVMPointerInfoKHR_clextfn)(
+    cl_context context,
+    cl_device_id device,
+    const void* ptr,
+    cl_svm_pointer_info_khr param_name,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret);
+
+typedef cl_int (CL_API_CALL* clGetSVMSuggestedTypeIndexKHR_clextfn)(
+    cl_context context,
+    cl_svm_capabilities_khr required_capabilities,
+    cl_svm_capabilities_khr desired_capabilities,
+    const cl_svm_alloc_properties_khr* properties,
+    size_t size,
+    cl_uint* suggested_svm_type_index);
+
+#else
+#pragma message("Define for cl_khr_unified_svm was not found!  Please update your headers.")
+#endif // defined(cl_khr_unified_svm)
 
 #if defined(cl_ext_buffer_device_address)
 
@@ -1326,6 +1377,16 @@ typedef cl_int (CL_API_CALL* clGetDeviceImageInfoQCOM_clextfn)(
 #pragma message("Define for cl_qcom_ext_host_ptr was not found!  Please update your headers.")
 #endif // defined(cl_qcom_ext_host_ptr)
 
+#if defined(cl_qcom_perf_hint)
+
+typedef cl_int (CL_API_CALL* clSetPerfHintQCOM_clextfn)(
+    cl_context context,
+    cl_perf_hint_qcom perf_hint);
+
+#else
+#pragma message("Define for cl_qcom_perf_hint was not found!  Please update your headers.")
+#endif // defined(cl_qcom_perf_hint)
+
 
 /***************************************************************
 * Extension Function Pointer Dispatch Table
@@ -1362,6 +1423,10 @@ struct openclext_dispatch_table {
     clUpdateMutableCommandsKHR_clextfn clUpdateMutableCommandsKHR;
     clGetMutableCommandInfoKHR_clextfn clGetMutableCommandInfoKHR;
 #endif // defined(cl_khr_command_buffer_mutable_dispatch)
+
+#if defined(cl_khr_cooperative_matrix)
+    clGetDeviceCooperativeMatrixInfoKHR_clextfn clGetDeviceCooperativeMatrixInfoKHR;
+#endif // defined(cl_khr_cooperative_matrix)
 
 #if defined(cl_khr_create_command_queue)
     clCreateCommandQueueWithPropertiesKHR_clextfn clCreateCommandQueueWithPropertiesKHR;
@@ -1455,6 +1520,13 @@ struct openclext_dispatch_table {
 #if defined(cl_khr_terminate_context)
     clTerminateContextKHR_clextfn clTerminateContextKHR;
 #endif // defined(cl_khr_terminate_context)
+
+#if defined(cl_khr_unified_svm)
+    clSVMAllocWithPropertiesKHR_clextfn clSVMAllocWithPropertiesKHR;
+    clSVMFreeWithPropertiesKHR_clextfn clSVMFreeWithPropertiesKHR;
+    clGetSVMPointerInfoKHR_clextfn clGetSVMPointerInfoKHR;
+    clGetSVMSuggestedTypeIndexKHR_clextfn clGetSVMSuggestedTypeIndexKHR;
+#endif // defined(cl_khr_unified_svm)
 
 #if defined(cl_ext_buffer_device_address)
     clSetKernelArgDevicePointerEXT_clextfn clSetKernelArgDevicePointerEXT;
@@ -1592,6 +1664,10 @@ struct openclext_dispatch_table {
     clGetDeviceImageInfoQCOM_clextfn clGetDeviceImageInfoQCOM;
 #endif // defined(cl_qcom_ext_host_ptr)
 
+#if defined(cl_qcom_perf_hint)
+    clSetPerfHintQCOM_clextfn clSetPerfHintQCOM;
+#endif // defined(cl_qcom_perf_hint)
+
 };
 
 struct openclext_dispatch_table_common {
@@ -1642,6 +1718,10 @@ static void _init(cl_platform_id platform, openclext_dispatch_table* dispatch_pt
     CLEXT_GET_EXTENSION(clUpdateMutableCommandsKHR);
     CLEXT_GET_EXTENSION(clGetMutableCommandInfoKHR);
 #endif // defined(cl_khr_command_buffer_mutable_dispatch)
+
+#if defined(cl_khr_cooperative_matrix)
+    CLEXT_GET_EXTENSION(clGetDeviceCooperativeMatrixInfoKHR);
+#endif // defined(cl_khr_cooperative_matrix)
 
 #if defined(cl_khr_create_command_queue)
     CLEXT_GET_EXTENSION(clCreateCommandQueueWithPropertiesKHR);
@@ -1735,6 +1815,13 @@ static void _init(cl_platform_id platform, openclext_dispatch_table* dispatch_pt
 #if defined(cl_khr_terminate_context)
     CLEXT_GET_EXTENSION(clTerminateContextKHR);
 #endif // defined(cl_khr_terminate_context)
+
+#if defined(cl_khr_unified_svm)
+    CLEXT_GET_EXTENSION(clSVMAllocWithPropertiesKHR);
+    CLEXT_GET_EXTENSION(clSVMFreeWithPropertiesKHR);
+    CLEXT_GET_EXTENSION(clGetSVMPointerInfoKHR);
+    CLEXT_GET_EXTENSION(clGetSVMSuggestedTypeIndexKHR);
+#endif // defined(cl_khr_unified_svm)
 
 #if defined(cl_ext_buffer_device_address)
     CLEXT_GET_EXTENSION(clSetKernelArgDevicePointerEXT);
@@ -1871,6 +1958,10 @@ static void _init(cl_platform_id platform, openclext_dispatch_table* dispatch_pt
 #if defined(cl_qcom_ext_host_ptr)
     CLEXT_GET_EXTENSION(clGetDeviceImageInfoQCOM);
 #endif // defined(cl_qcom_ext_host_ptr)
+
+#if defined(cl_qcom_perf_hint)
+    CLEXT_GET_EXTENSION(clSetPerfHintQCOM);
+#endif // defined(cl_qcom_perf_hint)
 
 #undef CLEXT_GET_EXTENSION
 }
@@ -2647,6 +2738,33 @@ cl_int CL_API_CALL clGetMutableCommandInfoKHR(
 }
 
 #endif // defined(cl_khr_command_buffer_mutable_dispatch)
+
+#if defined(cl_khr_cooperative_matrix)
+
+cl_int CL_API_CALL clGetDeviceCooperativeMatrixInfoKHR(
+    cl_device_id device,
+    cl_device_cooperative_matrix_info_khr param_name,
+    size_t input_value_size,
+    const void* input_value,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(device);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clGetDeviceCooperativeMatrixInfoKHR == nullptr) {
+        return CL_INVALID_OPERATION;
+    }
+    return dispatch_ptr->clGetDeviceCooperativeMatrixInfoKHR(
+        device,
+        param_name,
+        input_value_size,
+        input_value,
+        param_value_size,
+        param_value,
+        param_value_size_ret);
+}
+
+#endif // defined(cl_khr_cooperative_matrix)
 
 #if defined(cl_khr_create_command_queue)
 
@@ -3432,6 +3550,91 @@ cl_int CL_API_CALL clTerminateContextKHR(
 }
 
 #endif // defined(cl_khr_terminate_context)
+
+#if defined(cl_khr_unified_svm)
+
+void* CL_API_CALL clSVMAllocWithPropertiesKHR(
+    cl_context context,
+    const cl_svm_alloc_properties_khr* properties,
+    cl_uint svm_type_index,
+    size_t size,
+    cl_int* errcode_ret)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(context);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clSVMAllocWithPropertiesKHR == nullptr) {
+        if (errcode_ret) *errcode_ret = CL_INVALID_OPERATION;
+        return nullptr;
+    }
+    return dispatch_ptr->clSVMAllocWithPropertiesKHR(
+        context,
+        properties,
+        svm_type_index,
+        size,
+        errcode_ret);
+}
+
+cl_int CL_API_CALL clSVMFreeWithPropertiesKHR(
+    cl_context context,
+    const cl_svm_free_properties_khr* properties,
+    cl_svm_free_flags_khr flags,
+    void* ptr)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(context);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clSVMFreeWithPropertiesKHR == nullptr) {
+        return CL_INVALID_OPERATION;
+    }
+    return dispatch_ptr->clSVMFreeWithPropertiesKHR(
+        context,
+        properties,
+        flags,
+        ptr);
+}
+
+cl_int CL_API_CALL clGetSVMPointerInfoKHR(
+    cl_context context,
+    cl_device_id device,
+    const void* ptr,
+    cl_svm_pointer_info_khr param_name,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(context);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clGetSVMPointerInfoKHR == nullptr) {
+        return CL_INVALID_OPERATION;
+    }
+    return dispatch_ptr->clGetSVMPointerInfoKHR(
+        context,
+        device,
+        ptr,
+        param_name,
+        param_value_size,
+        param_value,
+        param_value_size_ret);
+}
+
+cl_int CL_API_CALL clGetSVMSuggestedTypeIndexKHR(
+    cl_context context,
+    cl_svm_capabilities_khr required_capabilities,
+    cl_svm_capabilities_khr desired_capabilities,
+    const cl_svm_alloc_properties_khr* properties,
+    size_t size,
+    cl_uint* suggested_svm_type_index)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(context);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clGetSVMSuggestedTypeIndexKHR == nullptr) {
+        return CL_INVALID_OPERATION;
+    }
+    return dispatch_ptr->clGetSVMSuggestedTypeIndexKHR(
+        context,
+        required_capabilities,
+        desired_capabilities,
+        properties,
+        size,
+        suggested_svm_type_index);
+}
+
+#endif // defined(cl_khr_unified_svm)
 
 #if defined(cl_ext_buffer_device_address)
 
@@ -4660,6 +4863,23 @@ cl_int CL_API_CALL clGetDeviceImageInfoQCOM(
 }
 
 #endif // defined(cl_qcom_ext_host_ptr)
+
+#if defined(cl_qcom_perf_hint)
+
+cl_int CL_API_CALL clSetPerfHintQCOM(
+    cl_context context,
+    cl_perf_hint_qcom perf_hint)
+{
+    struct openclext_dispatch_table* dispatch_ptr = _get_dispatch(context);
+    if (dispatch_ptr == nullptr || dispatch_ptr->clSetPerfHintQCOM == nullptr) {
+        return CL_INVALID_OPERATION;
+    }
+    return dispatch_ptr->clSetPerfHintQCOM(
+        context,
+        perf_hint);
+}
+
+#endif // defined(cl_qcom_perf_hint)
 
 #ifdef __cplusplus
 }
